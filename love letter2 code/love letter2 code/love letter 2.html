@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter for My Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="love letter 2.css">
+</head>
+<body>
+
+    <audio id="loveMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="envlope-wrapper">
+        <div id="envelope" class="close">
+            <div class="front flap"></div>
+            <div class="front pocket"></div>
+            <div class="letter">
+                <div class="words">Mahal,</div>
+                <div class="words">
+                    Just wanted to remind you kung gaano ka ka‑special sa’kin. Kahit anong mangyari, andito lang ako palagi para sa’yo.
+                </div>
+                <div class="words">
+                    I’ll be your pahinga, your safe place, at yung taong kakapitan mo kapag pagod ka na.
+                </div>
+                <div class="words">
+                    Kahit simple lang yung araw, nagiging special basta kasama ka. ❤️
+                </div>
+                <div class="words">Mahal na mahal kita, always!</div>
+            </div>
+            <div class="hearts">
+                <div class="heart a1"></div>
+                <div class="heart a2"></div>
+                <div class="heart a3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="reset">
+        <button id="open">Open</button>
+        <button id="reset">Close</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var envelope = $("#envelope");
+            var btn_open = $("#open");
+            var btn_reset = $("#reset");
+            var music = document.getElementById("loveMusic");
+
+            // Siguraduhin na naka-set ang volume
+            music.volume = 0.5;
+
+            btn_open.click(function () {
+                envelope.removeClass("close").addClass("open");
+                
+                // FORCED PLAY: Ito ang magpapatugtog sa PC at CP
+                music.play().then(function() {
+                    console.log("Playing...");
+                }).catch(function(error) {
+                    console.log("Failed to play: " + error);
+                });
+            });
+
+            btn_reset.click(function () {
+                envelope.removeClass("open").addClass("close");
+                music.pause();
+                music.currentTime = 0; 
+            });
+        });
+    </script>
+</body>
+</html>
